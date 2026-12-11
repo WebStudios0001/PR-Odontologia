@@ -1,0 +1,1479 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PR Odontologia | Dra. Patrícia Rodrigues</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #087e91;
+  --dark: #123c4b;
+  --light: #eaf7f8;
+  --white: #ffffff;
+  --text: #263d46;
+  --muted: #71838a;
+  --gold: #e8b84b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+/* FUNDO DECORATIVO */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.91),rgba(255,255,255,.94)),
+    url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1400");
+  background-size: cover;
+  background-position: center;
+  opacity: .13;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* HEADER */
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #edf1f2;
+}
+
+.nav {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.btn {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: .3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  background: var(--dark);
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px #087e9130;
+}
+
+.menu-btn {
+  display: none;
+  font-size: 27px;
+  border: none;
+  background: none;
+  color: var(--dark);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 700px;
+  padding: 150px 0 90px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(110deg,#eaf7f8 0%,#fff 65%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: #ccebed;
+  right: -120px;
+  top: 100px;
+  opacity: .5;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(42px,5vw,66px);
+  line-height: 1.12;
+  color: var(--dark);
+  margin-bottom: 23px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+  max-width: 480px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-outline {
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-outline:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.hero-image {
+  position: relative;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 120px 20px 120px 20px;
+  box-shadow: 0 25px 60px #123c4b22;
+}
+
+.floating-card {
+  position: absolute;
+  bottom: 25px;
+  left: -25px;
+  background: white;
+  padding: 18px 22px;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px #00000015;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.floating-card span {
+  display: block;
+  color: var(--blue);
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* DESTAQUES */
+
+.features {
+  padding: 35px 0;
+  background: white;
+  border-bottom: 1px solid #edf1f2;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--light);
+  color: var(--blue);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.feature strong {
+  font-size: 14px;
+}
+
+.feature small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* TITULOS */
+
+.section {
+  padding: 100px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading .tag {
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 39px;
+  color: var(--dark);
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* SERVIÇOS */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: white;
+  border: 1px solid #edf1f2;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: .35s;
+  position: relative;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px #123c4b12;
+}
+
+.service-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.service-info {
+  padding: 23px;
+}
+
+.service-info h3 {
+  color: var(--dark);
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.service-info p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  min-height: 45px;
+}
+
+.service-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.service-price strong {
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.add-btn {
+  background: var(--light);
+  color: var(--blue);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.add-btn:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.add-btn.selected {
+  background: var(--blue);
+  color: white;
+}
+
+/* SOBRE */
+
+.about {
+  background: #eff8f9;
+  padding: 90px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 20px 100px 20px 100px;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 39px;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.about-list {
+  list-style: none;
+  display: grid;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.about-list li {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.about-list span {
+  color: var(--blue);
+  margin-right: 10px;
+}
+
+/* GALERIA */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 17px;
+  transition: .4s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.035);
+}
+
+/* DEPOIMENTOS */
+
+.reviews {
+  background: #f6fbfc;
+}
+
+.rating-summary {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.rating-summary strong {
+  font-size: 35px;
+  color: var(--dark);
+}
+
+.stars {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 19px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.review-card {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid #edf1f2;
+  transition: .3s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+}
+
+.review-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 17px 0;
+}
+
+.review-card strong {
+  color: var(--dark);
+  font-size: 14px;
+}
+
+/* PREÇOS */
+
+.pricing-box {
+  background: linear-gradient(135deg,#103e50,#087e91);
+  border-radius: 25px;
+  padding: 55px 30px;
+  text-align: center;
+  color: white;
+}
+
+.pricing-box h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.pricing-box p {
+  color: #e0f1f3;
+  line-height: 1.8;
+  font-size: 14px;
+  max-width: 600px;
+  margin: auto auto 25px;
+}
+
+.pricing-box .btn {
+  background: white;
+  color: var(--blue);
+}
+
+/* CONTATO */
+
+.contact {
+  background: white;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+
+.contact-card {
+  padding: 35px;
+  border-radius: 20px;
+  background: #f2f9fa;
+}
+
+.contact-card h3 {
+  font-size: 23px;
+  color: var(--dark);
+  margin-bottom: 25px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 15px;
+  margin: 22px 0;
+  align-items: center;
+}
+
+.contact-item span {
+  font-size: 23px;
+}
+
+.contact-item strong {
+  font-size: 14px;
+  display: block;
+}
+
+.contact-item small {
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+/* CARRINHO */
+
+.cart-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 900;
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 16px 23px;
+  border-radius: 40px;
+  font-weight: 800;
+  box-shadow: 0 8px 25px #087e9150;
+  transition: .3s;
+}
+
+.cart-float:hover {
+  transform: scale(1.05);
+}
+
+.cart-count {
+  background: white;
+  color: var(--blue);
+  border-radius: 50%;
+  padding: 3px 7px;
+  margin-left: 5px;
+}
+
+.cart-panel {
+  position: fixed;
+  right: -430px;
+  top: 0;
+  height: 100%;
+  width: min(400px,100%);
+  background: white;
+  z-index: 2000;
+  padding: 28px;
+  box-shadow: -10px 0 40px #00000015;
+  transition: .4s;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-panel.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.cart-header h2 {
+  color: var(--dark);
+}
+
+.close-cart {
+  border: none;
+  background: var(--light);
+  color: var(--dark);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cart-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #edf1f2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-item strong {
+  font-size: 14px;
+}
+
+.remove {
+  border: none;
+  color: #d34b60;
+  background: none;
+  font-weight: 700;
+}
+
+.cart-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 50px 10px;
+}
+
+.cart-footer {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.cart-footer p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.cart-footer .btn {
+  width: 100%;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 1500;
+  display: none;
+}
+
+.overlay.show {
+  display: block;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  bottom: 95px;
+  right: 29px;
+  width: 55px;
+  height: 55px;
+  background: #25d366;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 27px;
+  z-index: 800;
+  box-shadow: 0 7px 20px #25d36655;
+  transition: .3s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.12);
+}
+
+/* FOOTER */
+
+footer {
+  background: #103e50;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer .logo {
+  color: white;
+  margin-bottom: 15px;
+}
+
+footer p {
+  color: #c1d5da;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer a {
+  color: white;
+}
+
+/* ANIMAÇÕES */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.floating-card {
+  animation: float 4s infinite;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+    gap: 22px;
+    box-shadow: 0 10px 20px #00000010;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav > .btn {
+    display: none;
+  }
+
+  .hero-content,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 130px;
+  }
+
+  .hero-image img {
+    height: 350px;
+  }
+
+  .services-grid,
+  .reviews-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .about-image img {
+    height: 350px;
+  }
+}
+
+@media(max-width:550px) {
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .section-heading h2,
+  .about-text h2 {
+    font-size: 31px;
+  }
+
+  .services-grid,
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .feature {
+    justify-content: flex-start;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .gallery-grid img {
+    height: 160px;
+  }
+
+  .floating-card {
+    left: 5px;
+  }
+
+  .cart-float {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .whatsapp {
+    right: 20px;
+    bottom: 80px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      PR<span> Odontologia.</span>
+      <small>DRA. PATRÍCIA RODRIGUES</small>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Tratamentos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a class="btn" href="#servicos">Agendar consulta ↗</a>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- INÍCIO -->
+
+<section class="hero" id="inicio">
+  <div class="container hero-content">
+
+    <div class="reveal">
+      <div class="tag">PR Odontologia • Cuidado e confiança</div>
+
+      <h1>Seu sorriso merece um cuidado <span>especial.</span></h1>
+
+      <p>
+        Cuidar do seu sorriso vai muito além da estética.
+        É sobre saúde, autoestima, confiança e bem-estar.
+        Venha conhecer um atendimento pensado em você.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#servicos" class="btn">Conhecer tratamentos ↗</a>
+        <a href="#sobre" class="btn-outline">Conheça a clínica</a>
+      </div>
+    </div>
+
+    <div class="hero-image reveal">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1000" alt="Consultório odontológico moderno">
+
+      <div class="floating-card">
+        ✨ Cuidado em cada detalhe
+        <span>Um sorriso, muitas possibilidades.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+
+<section class="features">
+  <div class="container features-grid">
+
+    <div class="feature">
+      <div class="feature-icon">♡</div>
+      <div>
+        <strong>Atendimento humanizado</strong>
+        <small>Você em primeiro lugar</small>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✧</div>
+      <div>
+        <strong>Cuidado personalizado</strong>
+        <small>Atenção a cada paciente</small>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <div>
+        <strong>Confiança e dedicação</strong>
+        <small>Compromisso com seu sorriso</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+
+<section class="section" id="servicos">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="tag">Nossos tratamentos</div>
+      <h2>Cuide do seu sorriso</h2>
+      <p>Conheça alguns dos serviços e escolha o que deseja consultar.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=700" alt="Limpeza odontológica">
+        <div class="service-info">
+          <h3>Limpeza dental</h3>
+          <p>Cuidados preventivos para manter a saúde e higiene bucal.</p>
+          <div class="service-price">
+            <strong>Consulte o valor</strong>
+            <button class="add-btn" onclick="addService('Limpeza dental',this)">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=700" alt="Clareamento dental">
+        <div class="service-info">
+          <h3>Clareamento dental</h3>
+          <p>Tratamento estético para melhorar a aparência do sorriso.</p>
+          <div class="service-price">
+            <strong>Consulte o valor</strong>
+            <button class="add-btn" onclick="addService('Clareamento dental',this)">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa4fc?w=700" alt="Aparelho ortodôntico">
+        <div class="service-info">
+          <h3>Ortodontia</h3>
+          <p>Acompanhamento para alinhamento e correção da posição dos dentes.</p>
+          <div class="service-price">
+            <strong>Consulte o valor</strong>
+            <button class="add-btn" onclick="addService('Ortodontia',this)">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=700" alt="Consulta odontológica">
+        <div class="service-info">
+          <h3>Avaliação odontológica</h3>
+          <p>Avaliação individual para entender suas necessidades.</p>
+          <div class="service-price">
+            <strong>Consulte o valor</strong>
+            <button class="add-btn" onclick="addService('Avaliação odontológica',this)">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=700" alt="Tratamento odontológico">
+        <div class="service-info">
+          <h3>Tratamentos dentários</h3>
+          <p>Cuidados específicos conforme avaliação profissional.</p>
+          <div class="service-price">
+            <strong>Consulte o valor</strong>
+            <button class="add-btn" onclick="addService('Tratamentos dentários',this)">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=700" alt="Odontologia infantil">
+        <div class="service-info">
+          <h3>Odontologia infantil</h3>
+          <p>Atenção especial para o cuidado com o sorriso das crianças.</p>
+          <div class="service-price">
+            <strong>Consulte o valor</strong>
+            <button class="add-btn" onclick="addService('Odontologia infantil',this)">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+
+<section class="about" id="sobre">
+  <div class="container about-grid">
+
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1000" alt="Ambiente odontológico">
+    </div>
+
+    <div class="about-text reveal">
+      <div class="tag">Conheça a PR Odontologia</div>
+
+      <h2>Seu bem-estar é a nossa prioridade.</h2>
+
+      <p>
+        A PR Odontologia, da Dra. Patrícia Rodrigues,
+        valoriza um atendimento atencioso, humanizado
+        e dedicado a cada paciente.
+      </p>
+
+      <p>
+        Nosso objetivo é proporcionar uma experiência
+        acolhedora, com atenção às necessidades individuais
+        e cuidado em cada etapa do atendimento.
+      </p>
+
+      <ul class="about-list">
+        <li><span>✓</span> Atendimento acolhedor</li>
+        <li><span>✓</span> Atenção individualizada</li>
+        <li><span>✓</span> Dedicação ao paciente</li>
+        <li><span>✓</span> Compromisso com a saúde bucal</li>
+      </ul>
+
+      <br>
+      <a href="#contato" class="btn">Entre em contato ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERIA -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="tag">Nosso ambiente</div>
+      <h2>Um espaço de cuidado</h2>
+      <p>Conheça um pouco do universo da odontologia.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600" alt="Consultório">
+      <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600" alt="Atendimento odontológico">
+      <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600" alt="Cuidados dentários">
+    </div>
+
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+
+<section class="section reviews" id="avaliacoes">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="tag">O que dizem nossos pacientes</div>
+      <h2>Experiências que inspiram</h2>
+      <p>Algumas avaliações compartilhadas por pacientes.</p>
+    </div>
+
+    <div class="rating-summary reveal">
+      <strong>5,0</strong>
+      <div class="stars">★★★★★</div>
+      <small>Nota exibida nas referências enviadas</small>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>
+          "A Dra. é uma profissional extremamente competente,
+          atenciosa e transmite muita confiança. Todo o meu
+          tratamento tem sido muito bem planejado e explicado."
+        </p>
+        <strong>Hemilly Silva</strong>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>
+          "Gostaria de agradecer por todo o carinho, cuidado
+          e profissionalismo. Fomos recebidas com muita
+          atenção e acolhimento."
+        </p>
+        <strong>Luciana Nascimento</strong>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>
+          "A Dra. faz um atendimento impecável, sempre
+          preocupada com o paciente, atenciosa e explica
+          tudo o que vai ser feito."
+        </p>
+        <strong>Fernanda Oliveira</strong>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PREÇOS -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="pricing-box reveal">
+      <h2>Seu sorriso começa com uma avaliação.</h2>
+      <p>
+        Os valores dos procedimentos dependem da avaliação
+        individual. Entre em contato para consultar preços,
+        disponibilidade e condições de atendimento.
+      </p>
+      <a class="btn" href="https://wa.me/5511966137234?text=Olá!%20Gostaria%20de%20consultar%20os%20valores%20dos%20tratamentos.">
+        Consultar preços pelo WhatsApp ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTATO -->
+
+<section class="section contact" id="contato">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="tag">Estamos esperando por você</div>
+      <h2>Entre em contato</h2>
+      <p>Será um prazer atender você!</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card reveal">
+        <h3>Informações da clínica</h3>
+
+        <div class="contact-item">
+          <span>📍</span>
+          <div>
+            <strong>Endereço</strong>
+            <small>Estr. São Francisco, 2008, sala 203<br>
+            Vila Sônia do Taboão, Taboão da Serra - SP<br>
+            CEP 06764-290</small>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span>📞</span>
+          <div>
+            <strong>Telefone</strong>
+            <small>(11) 96613-7234</small>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span>💬</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <small>Fale diretamente com a clínica.</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-card reveal">
+        <h3>Vamos cuidar do seu sorriso?</h3>
+        <p style="font-size:14px;color:#71838a;line-height:1.9;margin-bottom:25px">
+          Tire suas dúvidas, consulte os preços e solicite
+          informações sobre os tratamentos disponíveis.
+        </p>
+
+        <a class="btn" style="width:100%"
+        href="https://wa.me/5511966137234?text=Olá!%20Vim%20pelo%20site%20da%20PR%20Odontologia%20e%20gostaria%20de%20mais%20informações.">
+          Conversar pelo WhatsApp ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+
+<footer>
+  <div class="logo">PR <span style="color:#80d5df">Odontologia.</span></div>
+  <p>Dra. Patrícia Rodrigues</p>
+  <p>Cuidado, confiança e dedicação ao seu sorriso.</p>
+  <br>
+  <p>© 2026 PR Odontologia. Todos os direitos reservados.</p>
+</footer>
+
+<!-- BOTÃO WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/5511966137234?text=Olá!%20Gostaria%20de%20informações%20sobre%20a%20clínica."
+target="_blank" aria-label="WhatsApp">
+  ☎
+</a>
+
+<!-- CARRINHO -->
+
+<button class="cart-float" onclick="openCart()">
+  🛒 Meu carrinho
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+
+  <div class="cart-header">
+    <h2>Seu agendamento</h2>
+    <button class="close-cart" onclick="closeCart()">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div style="font-size:40px">🦷</div>
+      <br>
+      Você ainda não selecionou nenhum tratamento.
+    </div>
+  </div>
+
+  <div class="cart-footer">
+    <p>
+      Os valores serão informados pela clínica.
+      Sua seleção será enviada pelo WhatsApp para
+      solicitar informações ou agendamento.
+    </p>
+    <button class="btn" onclick="sendOrder()">
+      Solicitar pelo WhatsApp ↗
+    </button>
+  </div>
+
+</div>
+
+<script>
+const PHONE = "5511966137234";
+
+let cart = [];
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("active");
+  });
+});
+
+// ADICIONAR SERVIÇO
+
+function addService(name, button) {
+
+  const index = cart.findIndex(item => item === name);
+
+  if(index !== -1) {
+    cart.splice(index, 1);
+    button.classList.remove("selected");
+    button.innerText = "+ Adicionar";
+  } else {
+    cart.push(name);
+    button.classList.add("selected");
+    button.innerText = "✓ Selecionado";
+  }
+
+  updateCart();
+}
+
+// ATUALIZAR CARRINHO
+
+function updateCart() {
+
+  document.getElementById("cartCount").innerText = cart.length;
+
+  const container = document.getElementById("cartItems");
+
+  if(cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div style="font-size:40px">🦷</div>
+        <br>
+        Você ainda não selecionou nenhum tratamento.
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = cart.map((item,index) => `
+    <div class="cart-item">
+      <strong>${item}</strong>
+      <button class="remove" onclick="removeService(${index})">
+        Remover ×
+      </button>
+    </div>
+  `).join("");
+}
+
+// REMOVER SERVIÇO
+
+function removeService(index) {
+
+  const removed = cart[index];
+
+  cart.splice(index,1);
+
+  document.querySelectorAll(".add-btn").forEach(button => {
+    if(button.getAttribute("onclick").includes(removed)) {
+      button.classList.remove("selected");
+      button.innerText = "+ Adicionar";
+    }
+  });
+
+  updateCart();
+}
+
+// ABRIR E FECHAR
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+// ENVIAR PEDIDO
+
+function sendOrder() {
+
+  if(cart.length === 0) {
+    alert("Selecione pelo menos um tratamento antes de continuar!");
+    return;
+  }
+
+  let message =
+    "Olá! Vim pelo site da PR Odontologia e gostaria de solicitar informações e agendar uma consulta.%0A%0A" +
+    "Tratamentos selecionados:%0A";
+
+  cart.forEach((item,index) => {
+    message += (index + 1) + ". " + item + "%0A";
+  });
+
+  message += "%0AQual a disponibilidade e os valores?";
+
+  window.open(
+    "https://wa.me/" + PHONE + "?text=" + message,
+    "_blank"
+  );
+}
+
+// ANIMAÇÕES AO ROLAR
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
